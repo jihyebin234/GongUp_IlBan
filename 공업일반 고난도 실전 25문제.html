@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<!-- saved from url=(0253)file:///Users/jhb/Downloads/%E1%84%80%E1%85%A9%E1%86%BC%E1%84%8B%E1%85%A5%E1%86%B8%E1%84%8B%E1%85%B5%E1%86%AF%E1%84%87%E1%85%A1%E1%86%AB_%E1%84%80%E1%85%A9%E1%84%82%E1%85%A1%E1%86%AB%E1%84%83%E1%85%A9_25%E1%84%86%E1%85%AE%E1%86%AB%E1%84%8C%E1%85%A6.html -->
+<html lang="ko"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>공업일반 고난도 실전 25문제</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap');
+
+  :root {
+    --bg: #f5f4f0;
+    --card: #ffffff;
+    --border: #e2e0d8;
+    --text: #1a1916;
+    --muted: #7a7870;
+    --accent: #1d4ed8;
+    --accent-light: #eff4ff;
+    --green: #166534;
+    --green-bg: #dcfce7;
+    --red: #991b1b;
+    --red-bg: #fee2e2;
+    --amber: #92400e;
+    --amber-bg: #fef3c7;
+    --section-colors: #1d4ed8, #0f766e, #7c3aed, #b45309, #be185d;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 2rem 1rem 4rem;
+  }
+
+  .container { max-width: 780px; margin: 0 auto; }
+
+  /* Header */
+  .header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding: 2rem 1.5rem;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+  }
+  .header h1 { font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+  .header p { font-size: 14px; color: var(--muted); }
+  .header-stats {
+    display: flex; justify-content: center; gap: 2rem;
+    margin-top: 1.2rem; padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat { text-align: center; }
+  .stat-num { font-size: 22px; font-weight: 700; color: var(--accent); }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Progress */
+  .progress-bar-wrap {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1rem 1.5rem; margin-bottom: 2rem;
+    position: sticky; top: 12px; z-index: 10;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .progress-label { font-size: 13px; font-weight: 500; white-space: nowrap; }
+  .progress-bg { flex: 1; height: 8px; background: var(--bg); border-radius: 99px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--accent); border-radius: 99px; transition: width 0.5s ease; }
+  .progress-score { font-size: 13px; font-weight: 700; color: var(--accent); white-space: nowrap; }
+
+  /* Section header */
+  .section-header {
+    display: flex; align-items: center; gap: 10px;
+    margin: 2.5rem 0 1rem;
+  }
+  .section-num {
+    width: 28px; height: 28px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0;
+  }
+  .section-title { font-size: 16px; font-weight: 700; }
+  .section-sub { font-size: 12px; color: var(--muted); margin-left: auto; }
+
+  /* Question card */
+  .q-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    transition: box-shadow 0.2s;
+  }
+  .q-card.answered { border-color: #c8c5bb; }
+  .q-header { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+  .q-num-badge {
+    font-size: 11px; font-weight: 700; padding: 2px 9px;
+    border-radius: 99px; background: var(--bg); color: var(--muted);
+  }
+  .fmt-badge {
+    font-size: 11px; font-weight: 500; padding: 2px 9px;
+    border-radius: 99px; background: var(--accent-light); color: var(--accent);
+  }
+  .diff-badge {
+    font-size: 11px; padding: 2px 8px; border-radius: 99px;
+    margin-left: auto; font-weight: 500;
+  }
+  .diff-3 { background: var(--amber-bg); color: var(--amber); }
+  .diff-4 { background: #fde8d8; color: #9a3412; }
+  .diff-5 { background: var(--red-bg); color: var(--red); }
+
+  .q-text { font-size: 15px; font-weight: 500; line-height: 1.7; }
+
+  /* Info box */
+  .info-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 12px 14px;
+    margin: 10px 0; font-size: 13.5px; line-height: 1.8; color: var(--text);
+  }
+  .info-box b { font-weight: 700; }
+
+  /* Underline for error-finding */
+  .ul-item { border-bottom: 2px solid var(--accent); font-weight: 500; cursor: default; }
+
+  /* Flow diagram */
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 12px 0; }
+  .flow-node {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 8px; padding: 7px 14px; font-size: 13px;
+    text-align: center; line-height: 1.4;
+  }
+  .flow-node small { display: block; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .flow-blank {
+    background: var(--accent-light); border: 1.5px dashed var(--accent);
+    border-radius: 8px; padding: 7px 14px; font-size: 13px;
+    font-weight: 700; color: var(--accent); text-align: center;
+  }
+  .flow-arrow { color: var(--muted); font-size: 18px; }
+
+  /* Two column */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0; }
+  .col-box {
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; font-size: 13px; line-height: 1.7;
+  }
+  .col-label { font-size: 11px; font-weight: 700; color: var(--muted); margin-bottom: 4px; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; margin: 10px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--bg); color: var(--muted); font-weight: 700;
+    padding: 9px 10px; text-align: left; border-bottom: 1px solid var(--border);
+    white-space: nowrap;
+  }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.6; }
+  tr:last-child td { border-bottom: none; }
+
+  /* Options */
+  .options { display: flex; flex-direction: column; gap: 7px; margin-top: 14px; }
+  .opt {
+    display: flex; align-items: flex-start; gap: 10px;
+    background: var(--bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 14px;
+    font-size: 14px; color: var(--text); cursor: pointer;
+    transition: all 0.15s; line-height: 1.55; text-align: left;
+    width: 100%;
+  }
+  .opt:hover:not(:disabled) { background: var(--accent-light); border-color: var(--accent); }
+  .opt-num { color: var(--muted); font-size: 13px; flex-shrink: 0; margin-top: 1px; }
+  .opt.correct { background: var(--green-bg) !important; border-color: #16a34a !important; color: var(--green) !important; }
+  .opt.correct .opt-num { color: var(--green); }
+  .opt.wrong { background: var(--red-bg) !important; border-color: #dc2626 !important; color: var(--red) !important; }
+  .opt.wrong .opt-num { color: var(--red); }
+
+  /* Feedback */
+  .feedback {
+    margin-top: 10px; font-size: 13px; line-height: 1.7;
+    padding: 11px 14px; border-radius: 10px; display: none;
+  }
+  .feedback.show { display: block; }
+  .feedback.ok { background: var(--green-bg); color: var(--green); border: 1px solid #86efac; }
+  .feedback.fail { background: var(--red-bg); color: var(--red); border: 1px solid #fca5a5; }
+  .feedback-icon { font-weight: 700; margin-right: 4px; }
+
+  /* Score result */
+  .result-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem 2rem; text-align: center;
+    display: none; margin-top: 2rem;
+  }
+  .result-card.show { display: block; }
+  .result-score { font-size: 56px; font-weight: 700; color: var(--accent); line-height: 1; }
+  .result-total { font-size: 18px; color: var(--muted); margin-top: 4px; }
+  .grade-pill {
+    display: inline-block; margin-top: 14px; font-size: 15px; font-weight: 700;
+    padding: 6px 20px; border-radius: 99px;
+  }
+  .result-msg { margin-top: 1rem; font-size: 15px; line-height: 1.7; color: var(--text); }
+  .dots-wrap { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; margin-top: 1.5rem; }
+  .rdot {
+    width: 32px; height: 32px; border-radius: 50%; font-size: 11px;
+    display: flex; align-items: center; justify-content: center; font-weight: 700;
+  }
+  .rdot-ok { background: var(--green-bg); color: var(--green); }
+  .rdot-fail { background: var(--red-bg); color: var(--red); }
+  .section-results { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 8px; text-align: left; }
+  .sec-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--bg); border-radius: 10px; padding: 10px 14px; font-size: 13px;
+  }
+  .sec-row-label { font-weight: 500; }
+  .sec-row-score { font-weight: 700; color: var(--accent); }
+  .retry-btn {
+    margin-top: 1.5rem; padding: 11px 32px; font-size: 15px; font-weight: 700;
+    background: var(--accent); color: #fff; border: none; border-radius: 10px;
+    cursor: pointer; transition: opacity 0.15s;
+  }
+  .retry-btn:hover { opacity: 0.88; }
+
+  @media (max-width: 520px) {
+    .two-col { grid-template-columns: 1fr; }
+    .header-stats { gap: 1.2rem; }
+    .flow { gap: 5px; }
+    .flow-node, .flow-blank { padding: 6px 10px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>공업일반 고난도 실전 25문제</h1>
+    <p>보기 분석 · 글 속 오류 · 표 빈칸 · 흐름도 · 자료 해석 등 다양한 유형</p>
+    <div class="header-stats">
+      <div class="stat"><div class="stat-num">25</div><div class="stat-label">총 문항</div></div>
+      <div class="stat"><div class="stat-num">5</div><div class="stat-label">단원 구분</div></div>
+      <div class="stat"><div class="stat-num" id="hdr-score">0</div><div class="stat-label">현재 점수</div></div>
+    </div>
+  </div>
+
+  <div class="progress-bar-wrap">
+    <span class="progress-label" id="prog-label">0 / 25</span>
+    <div class="progress-bg"><div class="progress-fill" id="prog-fill" style="width:0%"></div></div>
+    <span class="progress-score" id="prog-score">0점</span>
+  </div>
+
+  <div id="quiz-body"><div class="section-header">
+        <div class="section-num" style="background:#1d4ed8;">1</div>
+        <div class="section-title">공업의 기초 개념 &amp; 입지론</div>
+        <div class="section-sub">5문제</div>
+      </div><div class="q-card" id="qcard-0">
+      <div class="q-header">
+        <span class="q-num-badge">Q1</span>
+        <span class="fmt-badge">글 속 오류 찾기</span>
+        <span class="diff-badge diff-3">★★★</span>
+      </div>
+      <div class="q-text">다음 글에서 밑줄 친 부분 중 옳지 않은 것은?</div>
+      <div class="info-box">
+공업이란 자연의 생산물을 <span class="ul-item">①가공하여 부가가치를 높이는 산업활동</span>이다. 공업의 경제적 입지 조건으로는 <span class="ul-item">②시장, 교통, 원료</span>가 있으며, <span class="ul-item">③기후와 지형</span>은 경제적 입지 조건에 포함된다. 베버의 최소 비용 이론은 <span class="ul-item">④운송비, 노동비, 집적 이익</span>을 고려하고, <span class="ul-item">⑤시장 지향형 공업의 사례로는 얼음 제조, 제과, 음료 공업</span>이 있다.
+    </div>
+      <div class="options"><button class="opt" id="opt-0-0" onclick="choose(0,0)">
+        <span class="opt-num">①</span>①
+      </button><button class="opt" id="opt-0-1" onclick="choose(0,1)">
+        <span class="opt-num">②</span>②
+      </button><button class="opt" id="opt-0-2" onclick="choose(0,2)">
+        <span class="opt-num">③</span>③
+      </button><button class="opt" id="opt-0-3" onclick="choose(0,3)">
+        <span class="opt-num">④</span>④
+      </button><button class="opt" id="opt-0-4" onclick="choose(0,4)">
+        <span class="opt-num">⑤</span>⑤
+      </button></div>
+      <div class="feedback" id="fb-0"></div>
+    </div><div class="q-card" id="qcard-1">
+      <div class="q-header">
+        <span class="q-num-badge">Q2</span>
+        <span class="fmt-badge">보기 분석형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">공업 입지에 관한 보기 중 옳은 것만 고른 것은?</div>
+      <div class="info-box">
+㉠ 적환지는 운송 수단이 바뀌는 지점으로, 원료 수입·제품 수출 비중이 큰 공업에 유리하다.<br>
+㉡ 시장 지향형 공업은 원료 산지에 입지하여 원료 운송비를 최소화하는 것이 핵심이다.<br>
+㉢ 중화학 공업은 제품이 무겁고 수출입 물류가 중요하므로 임해 지역이 유리하다.<br>
+㉣ 베버(Weber)는 토지 가격을 최소 비용 이론의 핵심 요소로 보았다.<br>
+㉤ 공영 공업은 주로 공공 이익과 직결되거나 막대한 자본이 필요한 분야에서 운영된다.
+    </div>
+      <div class="options"><button class="opt" id="opt-1-0" onclick="choose(1,0)">
+        <span class="opt-num">①</span>㉠, ㉡, ㉢
+      </button><button class="opt" id="opt-1-1" onclick="choose(1,1)">
+        <span class="opt-num">②</span>㉠, ㉢, ㉤
+      </button><button class="opt" id="opt-1-2" onclick="choose(1,2)">
+        <span class="opt-num">③</span>㉡, ㉣, ㉤
+      </button><button class="opt" id="opt-1-3" onclick="choose(1,3)">
+        <span class="opt-num">④</span>㉢, ㉣, ㉤
+      </button><button class="opt" id="opt-1-4" onclick="choose(1,4)">
+        <span class="opt-num">⑤</span>㉠, ㉡, ㉤
+      </button></div>
+      <div class="feedback" id="fb-1"></div>
+    </div><div class="q-card" id="qcard-2">
+      <div class="q-header">
+        <span class="q-num-badge">Q3</span>
+        <span class="fmt-badge">자료 해석형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 A~D가 설명하는 개념을 바르게 연결한 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>기호</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>다른 공업 부문의 바탕이 되는 원료·자재를 생산하는 공업 (대표: 철강)</td></tr>
+<tr><td>B</td><td>국가나 지방 공공 단체가 자본을 출자하고 경영하는 공업</td></tr>
+<tr><td>C</td><td>거대 설비·고도 자동화·대규모 자본이 필수인 자본 집약적 공업</td></tr>
+<tr><td>D</td><td>생산비를 최소화하는 지점을 최적 입지로 보는 이론</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-2-0" onclick="choose(2,0)">
+        <span class="opt-num">①</span>A-공영공업, B-기초공업, C-베버이론, D-장치공업
+      </button><button class="opt" id="opt-2-1" onclick="choose(2,1)">
+        <span class="opt-num">②</span>A-기초공업, B-공영공업, C-장치공업, D-베버의 최소 비용 이론
+      </button><button class="opt" id="opt-2-2" onclick="choose(2,2)">
+        <span class="opt-num">③</span>A-장치공업, B-기초공업, C-공영공업, D-클라크 분류
+      </button><button class="opt" id="opt-2-3" onclick="choose(2,3)">
+        <span class="opt-num">④</span>A-기초공업, B-장치공업, C-베버이론, D-공영공업
+      </button><button class="opt" id="opt-2-4" onclick="choose(2,4)">
+        <span class="opt-num">⑤</span>A-공영공업, B-장치공업, C-기초공업, D-베버이론
+      </button></div>
+      <div class="feedback" id="fb-2"></div>
+    </div><div class="q-card" id="qcard-3">
+      <div class="q-header">
+        <span class="q-num-badge">Q4</span>
+        <span class="fmt-badge">흐름도 완성형</span>
+        <span class="diff-badge diff-3">★★★</span>
+      </div>
+      <div class="q-text">다음 산업 분류 흐름에서 ㉠, ㉡에 들어갈 내용이 바르게 짝지어진 것은?</div>
+      <div class="info-box">
+<b>호프만의 분류</b>: 생산재 산업 / 소비재 산업<br>
+<b>클라크의 분류</b>: ( ㉠ ) / 2차 산업(제조업) / ( ㉡ )
+    </div>
+      <div class="options"><button class="opt" id="opt-3-0" onclick="choose(3,0)">
+        <span class="opt-num">①</span>㉠ 2차 산업 ㉡ 1차 산업
+      </button><button class="opt" id="opt-3-1" onclick="choose(3,1)">
+        <span class="opt-num">②</span>㉠ 1차 산업(농·임·수산업) ㉡ 3차 산업(서비스업)
+      </button><button class="opt" id="opt-3-2" onclick="choose(3,2)">
+        <span class="opt-num">③</span>㉠ 경공업 ㉡ 중화학 공업
+      </button><button class="opt" id="opt-3-3" onclick="choose(3,3)">
+        <span class="opt-num">④</span>㉠ 장치 공업 ㉡ 첨단 공업
+      </button><button class="opt" id="opt-3-4" onclick="choose(3,4)">
+        <span class="opt-num">⑤</span>㉠ 소비재 산업 ㉡ 생산재 산업
+      </button></div>
+      <div class="feedback" id="fb-3"></div>
+    </div><div class="q-card" id="qcard-4">
+      <div class="q-header">
+        <span class="q-num-badge">Q5</span>
+        <span class="fmt-badge">적용·반박형</span>
+        <span class="diff-badge diff-5">★★★★★</span>
+      </div>
+      <div class="q-text">다음 주장에 대한 반박으로 가장 적절한 것은?</div>
+      <div class="info-box">
+<b>주장:</b> "공영 공업은 국가가 운영하므로 항상 최첨단 기술을 활용하며, 민간 기업보다 생산 효율이 높다."
+    </div>
+      <div class="options"><button class="opt" id="opt-4-0" onclick="choose(4,0)">
+        <span class="opt-num">①</span>공영 공업은 민간 기업보다 항상 기술 수준이 낮다
+      </button><button class="opt" id="opt-4-1" onclick="choose(4,1)">
+        <span class="opt-num">②</span>공영 공업의 핵심 목적은 이익 극대화가 아닌 공공 이익 실현이며, 주로 막대한 자본이 필요한 분야에서 운영된다
+      </button><button class="opt" id="opt-4-2" onclick="choose(4,2)">
+        <span class="opt-num">③</span>공영 공업은 기초 공업에만 해당하며 장치 공업과는 무관하다
+      </button><button class="opt" id="opt-4-3" onclick="choose(4,3)">
+        <span class="opt-num">④</span>공영 공업은 경공업 분야에서만 운영 가능하다
+      </button><button class="opt" id="opt-4-4" onclick="choose(4,4)">
+        <span class="opt-num">⑤</span>공영 공업은 베버 이론과 무관하게 입지를 결정한다
+      </button></div>
+      <div class="feedback" id="fb-4"></div>
+    </div><div class="section-header">
+        <div class="section-num" style="background:#0f766e;">2</div>
+        <div class="section-title">경공업</div>
+        <div class="section-sub">5문제</div>
+      </div><div class="q-card" id="qcard-5">
+      <div class="q-header">
+        <span class="q-num-badge">Q6</span>
+        <span class="fmt-badge">보기 분석형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">경공업에 관한 보기 중 옳은 것만 고른 것은?</div>
+      <div class="info-box">
+㉠ 경공업은 노동 집약적이고 적은 자본으로 시작 가능한 산업이다.<br>
+㉡ 우리나라는 1970년대 이후 경공업 비중이 중화학 공업보다 높아졌다.<br>
+㉢ 경공업은 주로 소비재(옷, 신발, 식품 등)를 생산한다.<br>
+㉣ 경공업은 HACCP 적용 대상이 아니다.<br>
+㉤ 최근 경공업은 기능성 소재·친환경·ICT 융합 등 고부가가치 방향으로 변화 중이다.
+    </div>
+      <div class="options"><button class="opt" id="opt-5-0" onclick="choose(5,0)">
+        <span class="opt-num">①</span>㉠, ㉡, ㉢
+      </button><button class="opt" id="opt-5-1" onclick="choose(5,1)">
+        <span class="opt-num">②</span>㉡, ㉣, ㉤
+      </button><button class="opt" id="opt-5-2" onclick="choose(5,2)">
+        <span class="opt-num">③</span>㉠, ㉢, ㉤
+      </button><button class="opt" id="opt-5-3" onclick="choose(5,3)">
+        <span class="opt-num">④</span>㉠, ㉡, ㉤
+      </button><button class="opt" id="opt-5-4" onclick="choose(5,4)">
+        <span class="opt-num">⑤</span>㉢, ㉣, ㉤
+      </button></div>
+      <div class="feedback" id="fb-5"></div>
+    </div><div class="q-card" id="qcard-6">
+      <div class="q-header">
+        <span class="q-num-badge">Q7</span>
+        <span class="fmt-badge">순서 배열형</span>
+        <span class="diff-badge diff-3">★★★</span>
+      </div>
+      <div class="q-text">섬유 공업의 생산 공정을 올바른 순서로 나열한 것은?</div>
+      <div class="info-box">
+㉠ 봉제 — 옷감을 재단하고 꿰매어 완제품 제작<br>
+㉡ 제직/편성 — 실을 가로세로로 엮어 옷감 제작<br>
+㉢ 제사/방적 — 원료에서 실을 뽑아내는 과정<br>
+㉣ 염색/가공 — 색을 입히고 기능성 부여
+    </div>
+      <div class="options"><button class="opt" id="opt-6-0" onclick="choose(6,0)">
+        <span class="opt-num">①</span>㉠ → ㉢ → ㉡ → ㉣
+      </button><button class="opt" id="opt-6-1" onclick="choose(6,1)">
+        <span class="opt-num">②</span>㉢ → ㉡ → ㉣ → ㉠
+      </button><button class="opt" id="opt-6-2" onclick="choose(6,2)">
+        <span class="opt-num">③</span>㉢ → ㉣ → ㉡ → ㉠
+      </button><button class="opt" id="opt-6-3" onclick="choose(6,3)">
+        <span class="opt-num">④</span>㉡ → ㉢ → ㉣ → ㉠
+      </button><button class="opt" id="opt-6-4" onclick="choose(6,4)">
+        <span class="opt-num">⑤</span>㉢ → ㉡ → ㉠ → ㉣
+      </button></div>
+      <div class="feedback" id="fb-6"></div>
+    </div><div class="q-card" id="qcard-7">
+      <div class="q-header">
+        <span class="q-num-badge">Q8</span>
+        <span class="fmt-badge">글 속 오류 찾기</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 글에서 밑줄 친 부분 중 옳지 않은 것은?</div>
+      <div class="info-box">
+섬유 공업에서 <span class="ul-item">①면과 마는 식물성 천연 섬유</span>에 해당하며, <span class="ul-item">②모와 견은 동물성 천연 섬유</span>이다. <span class="ul-item">③나일론과 폴리에스테르는 합성 섬유</span>로 강도가 높고 해충에 강하다. 인쇄 공업에서 <span class="ul-item">④공판 인쇄는 물과 기름의 반발 원리</span>를 이용하며, <span class="ul-item">⑤오목판 인쇄(그라비어)는 지폐·증권 등 정밀 인쇄</span>에 주로 사용된다.
+    </div>
+      <div class="options"><button class="opt" id="opt-7-0" onclick="choose(7,0)">
+        <span class="opt-num">①</span>①
+      </button><button class="opt" id="opt-7-1" onclick="choose(7,1)">
+        <span class="opt-num">②</span>②
+      </button><button class="opt" id="opt-7-2" onclick="choose(7,2)">
+        <span class="opt-num">③</span>③
+      </button><button class="opt" id="opt-7-3" onclick="choose(7,3)">
+        <span class="opt-num">④</span>④
+      </button><button class="opt" id="opt-7-4" onclick="choose(7,4)">
+        <span class="opt-num">⑤</span>⑤
+      </button></div>
+      <div class="feedback" id="fb-7"></div>
+    </div><div class="q-card" id="qcard-8">
+      <div class="q-header">
+        <span class="q-num-badge">Q9</span>
+        <span class="fmt-badge">표 빈칸형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 인쇄 방식 표의 ㉠~㉣에 들어갈 내용으로 옳지 않은 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>방식</th><th>핵심 원리</th><th>주요 용도</th></tr></thead>
+<tbody>
+<tr><td>볼록판</td><td>판의 ( ㉠ ) 부분에 잉크</td><td>도장, 활판</td></tr>
+<tr><td>오목판</td><td>( ㉡ )에 잉크 채움</td><td>지폐, 증권</td></tr>
+<tr><td>평판</td><td>물과 기름의 반발</td><td>( ㉢ )</td></tr>
+<tr><td>공판</td><td>구멍 통과 방식</td><td>( ㉣ )</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-8-0" onclick="choose(8,0)">
+        <span class="opt-num">①</span>㉠ — 높은
+      </button><button class="opt" id="opt-8-1" onclick="choose(8,1)">
+        <span class="opt-num">②</span>㉡ — 판의 낮은 홈
+      </button><button class="opt" id="opt-8-2" onclick="choose(8,2)">
+        <span class="opt-num">③</span>㉢ — 신문, 잡지, 교과서
+      </button><button class="opt" id="opt-8-3" onclick="choose(8,3)">
+        <span class="opt-num">④</span>㉣ — 지폐, 증권 정밀 인쇄
+      </button><button class="opt" id="opt-8-4" onclick="choose(8,4)">
+        <span class="opt-num">⑤</span>㉠~㉣ 중 틀린 것은 ㉣이다
+      </button></div>
+      <div class="feedback" id="fb-8"></div>
+    </div><div class="q-card" id="qcard-9">
+      <div class="q-header">
+        <span class="q-num-badge">Q10</span>
+        <span class="fmt-badge">분류 판단형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 A~E를 경공업과 중화학 공업으로 분류할 때 옳게 묶인 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>산업</th><th>주요 특징</th></tr></thead>
+<tbody>
+<tr><td>A. 섬유 공업</td><td>노동 집약적, 소비재 생산</td></tr>
+<tr><td>B. 자동차 공업</td><td>2~3만 개 부품 조립, 전후방 연쇄효과 큼</td></tr>
+<tr><td>C. 인쇄 공업</td><td>4대 방식 활용, 출판·포장에 활용</td></tr>
+<tr><td>D. 조선 공업</td><td>주문 생산, 대형 선박 제조</td></tr>
+<tr><td>E. 식품 공업</td><td>농업과 연계, HACCP 적용</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-9-0" onclick="choose(9,0)">
+        <span class="opt-num">①</span>경공업: A, B, C / 중화학: D, E
+      </button><button class="opt" id="opt-9-1" onclick="choose(9,1)">
+        <span class="opt-num">②</span>경공업: A, C, E / 중화학: B, D
+      </button><button class="opt" id="opt-9-2" onclick="choose(9,2)">
+        <span class="opt-num">③</span>경공업: A, B, E / 중화학: C, D
+      </button><button class="opt" id="opt-9-3" onclick="choose(9,3)">
+        <span class="opt-num">④</span>경공업: C, D / 중화학: A, B, E
+      </button><button class="opt" id="opt-9-4" onclick="choose(9,4)">
+        <span class="opt-num">⑤</span>경공업: A, D, E / 중화학: B, C
+      </button></div>
+      <div class="feedback" id="fb-9"></div>
+    </div><div class="section-header">
+        <div class="section-num" style="background:#7c3aed;">3</div>
+        <div class="section-title">중화학 공업</div>
+        <div class="section-sub">7문제</div>
+      </div><div class="q-card" id="qcard-10">
+      <div class="q-header">
+        <span class="q-num-badge">Q11</span>
+        <span class="fmt-badge">흐름도 완성형</span>
+        <span class="diff-badge diff-3">★★★</span>
+      </div>
+      <div class="q-text">철강 공업의 생산 공정 흐름도에서 ㉠, ㉡에 들어갈 내용이 바르게 짝지어진 것은?</div>
+      <div class="flow">
+<div class="flow-blank">( ㉠ )</div><div class="flow-arrow">→</div>
+<div class="flow-node">제강<small>불순물 제거·강철 생산</small></div><div class="flow-arrow">→</div>
+<div class="flow-blank">( ㉡ )</div>
+</div>
+<div class="info-box">
+• ㉠의 결과물: 쇳물(선철)<br>
+• ㉡의 결과물: 강판(슬래브), 봉강 등 형태 제품
+</div>
+      <div class="options"><button class="opt" id="opt-10-0" onclick="choose(10,0)">
+        <span class="opt-num">①</span>㉠ 압연 — ㉡ 제선
+      </button><button class="opt" id="opt-10-1" onclick="choose(10,1)">
+        <span class="opt-num">②</span>㉠ 제선 — ㉡ 압연
+      </button><button class="opt" id="opt-10-2" onclick="choose(10,2)">
+        <span class="opt-num">③</span>㉠ 제강 — ㉡ 제선
+      </button><button class="opt" id="opt-10-3" onclick="choose(10,3)">
+        <span class="opt-num">④</span>㉠ 압연 — ㉡ 제강
+      </button><button class="opt" id="opt-10-4" onclick="choose(10,4)">
+        <span class="opt-num">⑤</span>㉠ 제선 — ㉡ 제강
+      </button></div>
+      <div class="feedback" id="fb-10"></div>
+    </div><div class="q-card" id="qcard-11">
+      <div class="q-header">
+        <span class="q-num-badge">Q12</span>
+        <span class="fmt-badge">대화 오류 찾기</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 대화에서 틀린 내용을 말한 학생은?</div>
+      <div class="info-box">
+<b>주제: 자동차·조선 공업 비교</b><br><br>
+<b>민준:</b> "자동차 공업은 약 2~3만 개 부품이 결합되는 종합 조립 산업이야."<br>
+<b>서연:</b> "조선 공업은 표준화된 대량 생산 방식이 중심이고 노동 집약적이야."<br>
+<b>지호:</b> "자동차 공업의 미래 키워드는 전기차, 자율주행, 수소차야."<br>
+<b>하은:</b> "기계 공업은 자동차 등 다른 산업에 생산 설비를 공급하는 기초 산업이야."<br>
+<b>태양:</b> "두 산업 모두 중화학 공업에 해당해."
+    </div>
+      <div class="options"><button class="opt" id="opt-11-0" onclick="choose(11,0)">
+        <span class="opt-num">①</span>민준
+      </button><button class="opt" id="opt-11-1" onclick="choose(11,1)">
+        <span class="opt-num">②</span>서연
+      </button><button class="opt" id="opt-11-2" onclick="choose(11,2)">
+        <span class="opt-num">③</span>지호
+      </button><button class="opt" id="opt-11-3" onclick="choose(11,3)">
+        <span class="opt-num">④</span>하은
+      </button><button class="opt" id="opt-11-4" onclick="choose(11,4)">
+        <span class="opt-num">⑤</span>태양
+      </button></div>
+      <div class="feedback" id="fb-11"></div>
+    </div><div class="q-card" id="qcard-12">
+      <div class="q-header">
+        <span class="q-num-badge">Q13</span>
+        <span class="fmt-badge">보기 분석형</span>
+        <span class="diff-badge diff-5">★★★★★</span>
+      </div>
+      <div class="q-text">중화학 공업에 관한 보기 중 옳은 것만 고른 것은?</div>
+      <div class="info-box">
+㉠ 철강 공업은 기초 공업이자 중화학 공업에 동시에 해당한다.<br>
+㉡ 자동차 공업과 조선 공업은 모두 주문 생산 방식이 주를 이룬다.<br>
+㉢ 석유 화학 공업은 장치 공업이자 중화학 공업에 해당한다.<br>
+㉣ 조선 공업은 중화학 공업이지만 노동 집약적 성격도 함께 갖는다.<br>
+㉤ 중화학 공업은 대규모 자본이 필요하므로 모두 공영 공업으로 분류된다.
+    </div>
+      <div class="options"><button class="opt" id="opt-12-0" onclick="choose(12,0)">
+        <span class="opt-num">①</span>㉠, ㉡, ㉢
+      </button><button class="opt" id="opt-12-1" onclick="choose(12,1)">
+        <span class="opt-num">②</span>㉡, ㉣, ㉤
+      </button><button class="opt" id="opt-12-2" onclick="choose(12,2)">
+        <span class="opt-num">③</span>㉠, ㉢, ㉣
+      </button><button class="opt" id="opt-12-3" onclick="choose(12,3)">
+        <span class="opt-num">④</span>㉢, ㉣, ㉤
+      </button><button class="opt" id="opt-12-4" onclick="choose(12,4)">
+        <span class="opt-num">⑤</span>㉠, ㉡, ㉤
+      </button></div>
+      <div class="feedback" id="fb-12"></div>
+    </div><div class="q-card" id="qcard-13">
+      <div class="q-header">
+        <span class="q-num-badge">Q14</span>
+        <span class="fmt-badge">사례 추론형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 A, B 공업의 분석으로 옳은 것은?</div>
+      <div class="two-col">
+<div class="col-box"><div class="col-label">A 공업</div>나프타를 원료로 대규모 설비에서 에틸렌·프로필렌 등을 생산. 초기 투자 막대, 자동화율 매우 높음.</div>
+<div class="col-box"><div class="col-label">B 공업</div>A에서 나온 기초 원료에 고도 기술을 더해 의약품·화장품·염료 등을 생산.</div>
+</div>
+      <div class="options"><button class="opt" id="opt-13-0" onclick="choose(13,0)">
+        <span class="opt-num">①</span>A는 정밀 화학 공업, B는 석유 화학 공업이다
+      </button><button class="opt" id="opt-13-1" onclick="choose(13,1)">
+        <span class="opt-num">②</span>A는 노동 집약적, B는 자본 집약적이다
+      </button><button class="opt" id="opt-13-2" onclick="choose(13,2)">
+        <span class="opt-num">③</span>A는 석유 화학 공업(장치 공업), B는 정밀 화학 공업이다
+      </button><button class="opt" id="opt-13-3" onclick="choose(13,3)">
+        <span class="opt-num">④</span>A와 B 모두 경공업에 해당한다
+      </button><button class="opt" id="opt-13-4" onclick="choose(13,4)">
+        <span class="opt-num">⑤</span>B는 나프타를 직접 원료로 사용한다
+      </button></div>
+      <div class="feedback" id="fb-13"></div>
+    </div><div class="q-card" id="qcard-14">
+      <div class="q-header">
+        <span class="q-num-badge">Q15</span>
+        <span class="fmt-badge">표 빈칸형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 화학 공업 비교 표에서 ㉠~㉣에 들어갈 내용으로 옳지 않은 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>원료</th><th>주요 생산물</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>석유 화학</td><td>( ㉠ )</td><td>에틸렌, 프로필렌</td><td>장치 공업, 자본 집약</td></tr>
+<tr><td>정밀 화학</td><td>석유 화학 기초 원료</td><td>( ㉡ )</td><td>( ㉢ )</td></tr>
+<tr><td>철강 공업</td><td>철광석, 석탄</td><td>강판, 봉강</td><td>( ㉣ ), 임해 입지</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-14-0" onclick="choose(14,0)">
+        <span class="opt-num">①</span>㉠ — 나프타
+      </button><button class="opt" id="opt-14-1" onclick="choose(14,1)">
+        <span class="opt-num">②</span>㉡ — 의약품, 화장품, 염료
+      </button><button class="opt" id="opt-14-2" onclick="choose(14,2)">
+        <span class="opt-num">③</span>㉢ — 고도 기술·고부가가치
+      </button><button class="opt" id="opt-14-3" onclick="choose(14,3)">
+        <span class="opt-num">④</span>㉣ — 경공업·노동 집약적
+      </button><button class="opt" id="opt-14-4" onclick="choose(14,4)">
+        <span class="opt-num">⑤</span>㉠~㉣ 중 틀린 것은 ㉣이다
+      </button></div>
+      <div class="feedback" id="fb-14"></div>
+    </div><div class="q-card" id="qcard-15">
+      <div class="q-header">
+        <span class="q-num-badge">Q16</span>
+        <span class="fmt-badge">공통 개념 찾기</span>
+        <span class="diff-badge diff-3">★★★</span>
+      </div>
+      <div class="q-text">다음 사례들의 공통 특징으로 가장 적절한 것은?</div>
+      <div class="info-box">
+• 석유 화학 공업 — 거대 파이프·반응로 설비 필수<br>
+• 제철 공업 — 용광로·전기로 등 대형 설비 운영<br>
+• 두 산업 모두 초기 투자 비용이 수조 원대<br>
+• 사람의 조작보다 자동화 시스템이 생산 주도
+    </div>
+      <div class="options"><button class="opt" id="opt-15-0" onclick="choose(15,0)">
+        <span class="opt-num">①</span>모두 노동 집약적 경공업이다
+      </button><button class="opt" id="opt-15-1" onclick="choose(15,1)">
+        <span class="opt-num">②</span>모두 장치 공업의 특징을 공유한다
+      </button><button class="opt" id="opt-15-2" onclick="choose(15,2)">
+        <span class="opt-num">③</span>모두 소비재 생산에 특화된 산업이다
+      </button><button class="opt" id="opt-15-3" onclick="choose(15,3)">
+        <span class="opt-num">④</span>모두 시장 지향형 입지가 유리하다
+      </button><button class="opt" id="opt-15-4" onclick="choose(15,4)">
+        <span class="opt-num">⑤</span>모두 공영 공업으로만 운영된다
+      </button></div>
+      <div class="feedback" id="fb-15"></div>
+    </div><div class="q-card" id="qcard-16">
+      <div class="q-header">
+        <span class="q-num-badge">Q17</span>
+        <span class="fmt-badge">빠진 연결고리형</span>
+        <span class="diff-badge diff-5">★★★★★</span>
+      </div>
+      <div class="q-text">다음 조립 산업 비교표에서 ㉠에 들어갈 내용으로 가장 적절한 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>자동차 공업</th><th>조선 공업</th></tr></thead>
+<tbody>
+<tr><td>생산 방식</td><td>표준화된 대량 생산</td><td>( ㉠ )</td></tr>
+<tr><td>부품 수</td><td>약 2~3만 개</td><td>수십만 개 이상</td></tr>
+<tr><td>노동 특성</td><td>자동화 비중 높음</td><td>노동 집약적 성격 강함</td></tr>
+<tr><td>공통점</td><td colspan="2">중화학 공업 / 종합 조립 산업</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-16-0" onclick="choose(16,0)">
+        <span class="opt-num">①</span>표준화·자동화 중심의 대량 생산
+      </button><button class="opt" id="opt-16-1" onclick="choose(16,1)">
+        <span class="opt-num">②</span>고객 맞춤형 주문 생산 방식
+      </button><button class="opt" id="opt-16-2" onclick="choose(16,2)">
+        <span class="opt-num">③</span>소비재 중심의 경공업 방식
+      </button><button class="opt" id="opt-16-3" onclick="choose(16,3)">
+        <span class="opt-num">④</span>나프타를 원료로 한 화학 공정
+      </button><button class="opt" id="opt-16-4" onclick="choose(16,4)">
+        <span class="opt-num">⑤</span>공영 기관 주도의 계획 생산
+      </button></div>
+      <div class="feedback" id="fb-16"></div>
+    </div><div class="section-header">
+        <div class="section-num" style="background:#b45309;">4</div>
+        <div class="section-title">첨단 공업 &amp; 신소재</div>
+        <div class="section-sub">5문제</div>
+      </div><div class="q-card" id="qcard-17">
+      <div class="q-header">
+        <span class="q-num-badge">Q18</span>
+        <span class="fmt-badge">보기 분석형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">6T 기술에 관한 보기 중 옳은 것만 고른 것은?</div>
+      <div class="info-box">
+㉠ IT는 정보의 생성·가공·전달을 다루며 하드웨어·소프트웨어·네트워크를 포함한다.<br>
+㉡ BT(생명공학)는 복제 관련 윤리적 문제가 없어 완전히 자유롭게 연구된다.<br>
+㉢ NT(나노기술)는 10억 분의 1 단위의 초미세 기술로 나노 소자·초경량 소재에 활용된다.<br>
+㉣ CT는 게임·애니메이션·디지털 영상 처리 등 공학과 인문·예술의 융합 기술이다.<br>
+㉤ ET는 오염 방지·재생 에너지·폐기물 재활용 등 환경 친화적 기술이다.
+    </div>
+      <div class="options"><button class="opt" id="opt-17-0" onclick="choose(17,0)">
+        <span class="opt-num">①</span>㉠, ㉡, ㉢
+      </button><button class="opt" id="opt-17-1" onclick="choose(17,1)">
+        <span class="opt-num">②</span>㉡, ㉣, ㉤
+      </button><button class="opt" id="opt-17-2" onclick="choose(17,2)">
+        <span class="opt-num">③</span>㉠, ㉢, ㉣, ㉤
+      </button><button class="opt" id="opt-17-3" onclick="choose(17,3)">
+        <span class="opt-num">④</span>㉠, ㉡, ㉤
+      </button><button class="opt" id="opt-17-4" onclick="choose(17,4)">
+        <span class="opt-num">⑤</span>㉢, ㉣, ㉤
+      </button></div>
+      <div class="feedback" id="fb-17"></div>
+    </div><div class="q-card" id="qcard-18">
+      <div class="q-header">
+        <span class="q-num-badge">Q19</span>
+        <span class="fmt-badge">대화 오류 찾기</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 대화에서 틀린 내용을 말한 학생은?</div>
+      <div class="info-box">
+<b>주제: 신소재 &amp; 첨단 공업</b><br><br>
+<b>A:</b> "초전도 재료는 특정 온도 이하의 저온에서 전기 저항이 0이 돼."<br>
+<b>B:</b> "형상 기억 합금은 변형 후 원래 모양으로 돌아오는 특성을 가져."<br>
+<b>C:</b> "파인 세라믹스는 고온과 부식에 강한 신소재야."<br>
+<b>D:</b> "첨단 공업은 환경 오염을 극대화하는 방향으로 발전하고 있어."<br>
+<b>E:</b> "ST(우주항공기술)는 인공위성·MRI·재해 예측 등에 활용돼."
+    </div>
+      <div class="options"><button class="opt" id="opt-18-0" onclick="choose(18,0)">
+        <span class="opt-num">①</span>A
+      </button><button class="opt" id="opt-18-1" onclick="choose(18,1)">
+        <span class="opt-num">②</span>B
+      </button><button class="opt" id="opt-18-2" onclick="choose(18,2)">
+        <span class="opt-num">③</span>C
+      </button><button class="opt" id="opt-18-3" onclick="choose(18,3)">
+        <span class="opt-num">④</span>D
+      </button><button class="opt" id="opt-18-4" onclick="choose(18,4)">
+        <span class="opt-num">⑤</span>E
+      </button></div>
+      <div class="feedback" id="fb-18"></div>
+    </div><div class="q-card" id="qcard-19">
+      <div class="q-header">
+        <span class="q-num-badge">Q20</span>
+        <span class="fmt-badge">자료 해석형</span>
+        <span class="diff-badge diff-5">★★★★★</span>
+      </div>
+      <div class="q-text">다음 표에서 설명이 옳은 항목만 고른 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>번호</th><th>개념</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>㉠</td><td>전자 공업</td><td>반도체를 포함하는 지식 집약적·고부가가치·저에너지 소비형 산업</td></tr>
+<tr><td>㉡</td><td>NT(나노기술)</td><td>100만 분의 1 단위의 극미세 기술</td></tr>
+<tr><td>㉢</td><td>BT(생명공학)</td><td>유전자 치료·신약 개발 등에 활용, 복제 관련 윤리 문제 존재</td></tr>
+<tr><td>㉣</td><td>초전도 재료</td><td>특정 고온에서 전기 저항이 0이 되는 특성</td></tr>
+<tr><td>㉤</td><td>CT(문화콘텐츠)</td><td>공학·인문학·예술·디자인의 융합 기술</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-19-0" onclick="choose(19,0)">
+        <span class="opt-num">①</span>㉠, ㉡, ㉢
+      </button><button class="opt" id="opt-19-1" onclick="choose(19,1)">
+        <span class="opt-num">②</span>㉡, ㉣, ㉤
+      </button><button class="opt" id="opt-19-2" onclick="choose(19,2)">
+        <span class="opt-num">③</span>㉠, ㉢, ㉤
+      </button><button class="opt" id="opt-19-3" onclick="choose(19,3)">
+        <span class="opt-num">④</span>㉠, ㉡, ㉤
+      </button><button class="opt" id="opt-19-4" onclick="choose(19,4)">
+        <span class="opt-num">⑤</span>㉢, ㉣, ㉤
+      </button></div>
+      <div class="feedback" id="fb-19"></div>
+    </div><div class="q-card" id="qcard-20">
+      <div class="q-header">
+        <span class="q-num-badge">Q21</span>
+        <span class="fmt-badge">흐름도 완성형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 첨단 공업 특징 흐름에서 ㉠, ㉡에 알맞은 내용은?</div>
+      <div class="flow">
+<div class="flow-node">지식·기술<br>집약적</div><div class="flow-arrow">+</div>
+<div class="flow-blank">( ㉠ )</div><div class="flow-arrow">+</div>
+<div class="flow-node">고도 전문<br>인력 필요</div><div class="flow-arrow">→</div>
+<div class="flow-blank">( ㉡ )</div>
+</div>
+<div class="info-box">※ ㉡은 첨단 공업이 추구하는 방향성</div>
+      <div class="options"><button class="opt" id="opt-20-0" onclick="choose(20,0)">
+        <span class="opt-num">①</span>㉠ 높은 R&amp;D 비용 ㉡ 환경 오염 극대화
+      </button><button class="opt" id="opt-20-1" onclick="choose(20,1)">
+        <span class="opt-num">②</span>㉠ 높은 R&amp;D 비용 ㉡ 인간 중심의 지속 가능한 발전
+      </button><button class="opt" id="opt-20-2" onclick="choose(20,2)">
+        <span class="opt-num">③</span>㉠ 낮은 자본 비용 ㉡ 대량 생산 체제 구축
+      </button><button class="opt" id="opt-20-3" onclick="choose(20,3)">
+        <span class="opt-num">④</span>㉠ 노동 집약적 생산 ㉡ 중화학 공업 대체
+      </button><button class="opt" id="opt-20-4" onclick="choose(20,4)">
+        <span class="opt-num">⑤</span>㉠ 높은 R&amp;D 비용 ㉡ 장치 공업화
+      </button></div>
+      <div class="feedback" id="fb-20"></div>
+    </div><div class="q-card" id="qcard-21">
+      <div class="q-header">
+        <span class="q-num-badge">Q22</span>
+        <span class="fmt-badge">적용·반박형</span>
+        <span class="diff-badge diff-5">★★★★★</span>
+      </div>
+      <div class="q-text">다음 주장에 대한 반박으로 가장 적절한 것은?</div>
+      <div class="info-box">
+<b>주장:</b> "전자 공업은 제품 생산을 위해 막대한 원료와 에너지를 소비하므로 중화학 공업보다 환경에 더 해롭다."
+    </div>
+      <div class="options"><button class="opt" id="opt-21-0" onclick="choose(21,0)">
+        <span class="opt-num">①</span>전자 공업은 중화학 공업보다 항상 더 많은 에너지를 쓴다
+      </button><button class="opt" id="opt-21-1" onclick="choose(21,1)">
+        <span class="opt-num">②</span>전자 공업은 저자원·저에너지 소비형 산업으로, 지식과 기술이 핵심 생산 요소이다
+      </button><button class="opt" id="opt-21-2" onclick="choose(21,2)">
+        <span class="opt-num">③</span>전자 공업은 경공업에 해당하므로 환경 영향이 없다
+      </button><button class="opt" id="opt-21-3" onclick="choose(21,3)">
+        <span class="opt-num">④</span>전자 공업은 중화학 공업과 동일한 수준의 자원을 소비한다
+      </button><button class="opt" id="opt-21-4" onclick="choose(21,4)">
+        <span class="opt-num">⑤</span>전자 공업은 BT 기술에 의존하므로 별도로 평가해야 한다
+      </button></div>
+      <div class="feedback" id="fb-21"></div>
+    </div><div class="section-header">
+        <div class="section-num" style="background:#be185d;">5</div>
+        <div class="section-title">산업 발전사 &amp; 종합</div>
+        <div class="section-sub">3문제</div>
+      </div><div class="q-card" id="qcard-22">
+      <div class="q-header">
+        <span class="q-num-badge">Q23</span>
+        <span class="fmt-badge">순서 배열형</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음을 시대·발전 순서에 맞게 나열한 것은?</div>
+      <div class="info-box">
+㉠ 지식·정보 중심의 현대 사회, 산업 소프트화 현상<br>
+㉡ 길드 제도, 장인이 직인·도제를 두고 생산 주도<br>
+㉢ 가내 수공업, 자급자족 중심의 소규모 생산<br>
+㉣ 공장 제도 확립, 대량 생산, 2차 산업 비중 급성장<br>
+㉤ 경공업(섬유·신발) 중심 수출 주도형 성장 (우리나라 1960년대)
+    </div>
+      <div class="options"><button class="opt" id="opt-22-0" onclick="choose(22,0)">
+        <span class="opt-num">①</span>㉢ → ㉡ → ㉣ → ㉤ → ㉠
+      </button><button class="opt" id="opt-22-1" onclick="choose(22,1)">
+        <span class="opt-num">②</span>㉡ → ㉢ → ㉣ → ㉤ → ㉠
+      </button><button class="opt" id="opt-22-2" onclick="choose(22,2)">
+        <span class="opt-num">③</span>㉢ → ㉡ → ㉤ → ㉣ → ㉠
+      </button><button class="opt" id="opt-22-3" onclick="choose(22,3)">
+        <span class="opt-num">④</span>㉣ → ㉢ → ㉡ → ㉤ → ㉠
+      </button><button class="opt" id="opt-22-4" onclick="choose(22,4)">
+        <span class="opt-num">⑤</span>㉢ → ㉣ → ㉡ → ㉤ → ㉠
+      </button></div>
+      <div class="feedback" id="fb-22"></div>
+    </div><div class="q-card" id="qcard-23">
+      <div class="q-header">
+        <span class="q-num-badge">Q24</span>
+        <span class="fmt-badge">공통 개념 찾기</span>
+        <span class="diff-badge diff-4">★★★★</span>
+      </div>
+      <div class="q-text">다음 (가)~(다)의 공통점을 가장 잘 설명한 것은?</div>
+      <div class="two-col">
+<div class="col-box"><div class="col-label">(가)</div>하드웨어보다 서비스·정보·지식의 가치 비중이 높아짐</div>
+<div class="col-box"><div class="col-label">(나)</div>무형의 가치, 지식 집약적·창의적 산업 성장</div>
+</div>
+<div class="col-box" style="margin-top:8px;"><div class="col-label">(다)</div>현대 사회의 핵심 특징 — 2차 산업보다 3차 산업 비중 확대</div>
+      <div class="options"><button class="opt" id="opt-23-0" onclick="choose(23,0)">
+        <span class="opt-num">①</span>장치 공업의 발달 과정을 설명한다
+      </button><button class="opt" id="opt-23-1" onclick="choose(23,1)">
+        <span class="opt-num">②</span>산업의 소프트화 현상을 설명한다
+      </button><button class="opt" id="opt-23-2" onclick="choose(23,2)">
+        <span class="opt-num">③</span>중화학 공업으로의 고도화를 설명한다
+      </button><button class="opt" id="opt-23-3" onclick="choose(23,3)">
+        <span class="opt-num">④</span>기초 공업의 역할 확대를 설명한다
+      </button><button class="opt" id="opt-23-4" onclick="choose(23,4)">
+        <span class="opt-num">⑤</span>공영 공업의 민영화 과정을 설명한다
+      </button></div>
+      <div class="feedback" id="fb-23"></div>
+    </div><div class="q-card" id="qcard-24">
+      <div class="q-header">
+        <span class="q-num-badge">Q25</span>
+        <span class="fmt-badge">최종 종합형</span>
+        <span class="diff-badge diff-5">★★★★★</span>
+      </div>
+      <div class="q-text">다음 표에서 설명이 옳은 항목만 모두 고른 것은?</div>
+      <div class="table-wrap"><table>
+<thead><tr><th>번호</th><th>개념</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>㉠</td><td>기초 공업</td><td>다른 공업의 바탕이 되는 원료·자재 생산, 철강 공업이 대표</td></tr>
+<tr><td>㉡</td><td>HACCP</td><td>식품 원재료~최종 소비까지 위해요소를 차단하는 위해도 중점관리기준</td></tr>
+<tr><td>㉢</td><td>적환지</td><td>운송 수단이 바뀌는 지점으로, 원료 수입·제품 수출 비중 큰 공업에 유리</td></tr>
+<tr><td>㉣</td><td>산업 소프트화</td><td>하드웨어 생산 비중이 점차 커지는 현상</td></tr>
+<tr><td>㉤</td><td>정밀 화학</td><td>나프타를 직접 원료로 에틸렌·프로필렌 등 기초 원료를 생산</td></tr>
+</tbody></table></div>
+      <div class="options"><button class="opt" id="opt-24-0" onclick="choose(24,0)">
+        <span class="opt-num">①</span>㉠, ㉡, ㉢
+      </button><button class="opt" id="opt-24-1" onclick="choose(24,1)">
+        <span class="opt-num">②</span>㉡, ㉣, ㉤
+      </button><button class="opt" id="opt-24-2" onclick="choose(24,2)">
+        <span class="opt-num">③</span>㉠, ㉢, ㉤
+      </button><button class="opt" id="opt-24-3" onclick="choose(24,3)">
+        <span class="opt-num">④</span>㉠, ㉡, ㉤
+      </button><button class="opt" id="opt-24-4" onclick="choose(24,4)">
+        <span class="opt-num">⑤</span>㉢, ㉣, ㉤
+      </button></div>
+      <div class="feedback" id="fb-24"></div>
+    </div></div>
+
+  <div class="result-card" id="result-card">
+    <div style="font-size:14px;color:var(--muted);margin-bottom:8px;">최종 결과</div>
+    <div class="result-score" id="r-score"></div>
+    <div class="result-total">/ 25 문제</div>
+    <span class="grade-pill" id="r-grade"></span>
+    <div class="result-msg" id="r-msg"></div>
+    <div class="dots-wrap" id="r-dots"></div>
+    <div class="section-results" id="r-sections"></div>
+    <button class="retry-btn" onclick="restart()">다시 풀기</button>
+  </div>
+
+</div>
+
+<script>
+const SECTIONS = [
+  { title: "공업의 기초 개념 & 입지론", color: "#1d4ed8", range: [0,5] },
+  { title: "경공업",                   color: "#0f766e", range: [5,10] },
+  { title: "중화학 공업",              color: "#7c3aed", range: [10,17] },
+  { title: "첨단 공업 & 신소재",       color: "#b45309", range: [17,22] },
+  { title: "산업 발전사 & 종합",       color: "#be185d", range: [22,25] }
+];
+
+const QS = [
+  /* ─── Section 1: 공업의 기초 개념 & 입지론 (Q1~5) ─── */
+  {
+    fmt:"글 속 오류 찾기", diff:3,
+    q:"다음 글에서 밑줄 친 부분 중 옳지 않은 것은?",
+    html:`<div class="info-box">
+공업이란 자연의 생산물을 <span class="ul-item">①가공하여 부가가치를 높이는 산업활동</span>이다. 공업의 경제적 입지 조건으로는 <span class="ul-item">②시장, 교통, 원료</span>가 있으며, <span class="ul-item">③기후와 지형</span>은 경제적 입지 조건에 포함된다. 베버의 최소 비용 이론은 <span class="ul-item">④운송비, 노동비, 집적 이익</span>을 고려하고, <span class="ul-item">⑤시장 지향형 공업의 사례로는 얼음 제조, 제과, 음료 공업</span>이 있다.
+    </div>`,
+    opts:["①","②","③","④","⑤"], ans:2,
+    ex:"기후와 지형은 자연적 입지 조건입니다. 경제적 입지 조건은 시장·교통·원료입니다."
+  },
+  {
+    fmt:"보기 분석형", diff:4,
+    q:"공업 입지에 관한 보기 중 옳은 것만 고른 것은?",
+    html:`<div class="info-box">
+㉠ 적환지는 운송 수단이 바뀌는 지점으로, 원료 수입·제품 수출 비중이 큰 공업에 유리하다.<br>
+㉡ 시장 지향형 공업은 원료 산지에 입지하여 원료 운송비를 최소화하는 것이 핵심이다.<br>
+㉢ 중화학 공업은 제품이 무겁고 수출입 물류가 중요하므로 임해 지역이 유리하다.<br>
+㉣ 베버(Weber)는 토지 가격을 최소 비용 이론의 핵심 요소로 보았다.<br>
+㉤ 공영 공업은 주로 공공 이익과 직결되거나 막대한 자본이 필요한 분야에서 운영된다.
+    </div>`,
+    opts:["㉠, ㉡, ㉢","㉠, ㉢, ㉤","㉡, ㉣, ㉤","㉢, ㉣, ㉤","㉠, ㉡, ㉤"], ans:1,
+    ex:"㉡ 틀림(시장 지향형은 소비자 가까이 입지), ㉣ 틀림(베버 이론은 운송비·노동비·집적이익, 토지 가격 없음). 나머지 ㉠㉢㉤은 모두 옳습니다."
+  },
+  {
+    fmt:"자료 해석형", diff:4,
+    q:"다음 A~D가 설명하는 개념을 바르게 연결한 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>기호</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>A</td><td>다른 공업 부문의 바탕이 되는 원료·자재를 생산하는 공업 (대표: 철강)</td></tr>
+<tr><td>B</td><td>국가나 지방 공공 단체가 자본을 출자하고 경영하는 공업</td></tr>
+<tr><td>C</td><td>거대 설비·고도 자동화·대규모 자본이 필수인 자본 집약적 공업</td></tr>
+<tr><td>D</td><td>생산비를 최소화하는 지점을 최적 입지로 보는 이론</td></tr>
+</tbody></table></div>`,
+    opts:[
+      "A-공영공업, B-기초공업, C-베버이론, D-장치공업",
+      "A-기초공업, B-공영공업, C-장치공업, D-베버의 최소 비용 이론",
+      "A-장치공업, B-기초공업, C-공영공업, D-클라크 분류",
+      "A-기초공업, B-장치공업, C-베버이론, D-공영공업",
+      "A-공영공업, B-장치공업, C-기초공업, D-베버이론"
+    ], ans:1,
+    ex:"A=기초공업(철강), B=공영공업(국가·지자체 운영), C=장치공업(거대설비·자동화), D=베버의 최소 비용 이론"
+  },
+  {
+    fmt:"흐름도 완성형", diff:3,
+    q:"다음 산업 분류 흐름에서 ㉠, ㉡에 들어갈 내용이 바르게 짝지어진 것은?",
+    html:`<div class="info-box">
+<b>호프만의 분류</b>: 생산재 산업 / 소비재 산업<br>
+<b>클라크의 분류</b>: ( ㉠ ) / 2차 산업(제조업) / ( ㉡ )
+    </div>`,
+    opts:[
+      "㉠ 2차 산업 ㉡ 1차 산업",
+      "㉠ 1차 산업(농·임·수산업) ㉡ 3차 산업(서비스업)",
+      "㉠ 경공업 ㉡ 중화학 공업",
+      "㉠ 장치 공업 ㉡ 첨단 공업",
+      "㉠ 소비재 산업 ㉡ 생산재 산업"
+    ], ans:1,
+    ex:"클라크는 1차(농·임·수산업) → 2차(제조업) → 3차(서비스업)로 분류했습니다."
+  },
+  {
+    fmt:"적용·반박형", diff:5,
+    q:"다음 주장에 대한 반박으로 가장 적절한 것은?",
+    html:`<div class="info-box">
+<b>주장:</b> "공영 공업은 국가가 운영하므로 항상 최첨단 기술을 활용하며, 민간 기업보다 생산 효율이 높다."
+    </div>`,
+    opts:[
+      "공영 공업은 민간 기업보다 항상 기술 수준이 낮다",
+      "공영 공업의 핵심 목적은 이익 극대화가 아닌 공공 이익 실현이며, 주로 막대한 자본이 필요한 분야에서 운영된다",
+      "공영 공업은 기초 공업에만 해당하며 장치 공업과는 무관하다",
+      "공영 공업은 경공업 분야에서만 운영 가능하다",
+      "공영 공업은 베버 이론과 무관하게 입지를 결정한다"
+    ], ans:1,
+    ex:"공영 공업의 핵심은 효율보다 공공 이익 실현입니다. '생산 효율이 민간보다 높다'는 주장은 공영 공업의 정의와 다릅니다."
+  },
+
+  /* ─── Section 2: 경공업 (Q6~10) ─── */
+  {
+    fmt:"보기 분석형", diff:4,
+    q:"경공업에 관한 보기 중 옳은 것만 고른 것은?",
+    html:`<div class="info-box">
+㉠ 경공업은 노동 집약적이고 적은 자본으로 시작 가능한 산업이다.<br>
+㉡ 우리나라는 1970년대 이후 경공업 비중이 중화학 공업보다 높아졌다.<br>
+㉢ 경공업은 주로 소비재(옷, 신발, 식품 등)를 생산한다.<br>
+㉣ 경공업은 HACCP 적용 대상이 아니다.<br>
+㉤ 최근 경공업은 기능성 소재·친환경·ICT 융합 등 고부가가치 방향으로 변화 중이다.
+    </div>`,
+    opts:["㉠, ㉡, ㉢","㉡, ㉣, ㉤","㉠, ㉢, ㉤","㉠, ㉡, ㉤","㉢, ㉣, ㉤"], ans:2,
+    ex:"㉡ 틀림(1970년대 이후 중화학 공업으로 비중이 이동), ㉣ 틀림(식품 공업 등 경공업도 HACCP 대상). ㉠㉢㉤은 모두 옳습니다."
+  },
+  {
+    fmt:"순서 배열형", diff:3,
+    q:"섬유 공업의 생산 공정을 올바른 순서로 나열한 것은?",
+    html:`<div class="info-box">
+㉠ 봉제 — 옷감을 재단하고 꿰매어 완제품 제작<br>
+㉡ 제직/편성 — 실을 가로세로로 엮어 옷감 제작<br>
+㉢ 제사/방적 — 원료에서 실을 뽑아내는 과정<br>
+㉣ 염색/가공 — 색을 입히고 기능성 부여
+    </div>`,
+    opts:[
+      "㉠ → ㉢ → ㉡ → ㉣",
+      "㉢ → ㉡ → ㉣ → ㉠",
+      "㉢ → ㉣ → ㉡ → ㉠",
+      "㉡ → ㉢ → ㉣ → ㉠",
+      "㉢ → ㉡ → ㉠ → ㉣"
+    ], ans:1,
+    ex:"제사/방적(실 뽑기) → 제직/편성(옷감 짜기) → 염색/가공(색·기능 부여) → 봉제(완제품 제작)"
+  },
+  {
+    fmt:"글 속 오류 찾기", diff:4,
+    q:"다음 글에서 밑줄 친 부분 중 옳지 않은 것은?",
+    html:`<div class="info-box">
+섬유 공업에서 <span class="ul-item">①면과 마는 식물성 천연 섬유</span>에 해당하며, <span class="ul-item">②모와 견은 동물성 천연 섬유</span>이다. <span class="ul-item">③나일론과 폴리에스테르는 합성 섬유</span>로 강도가 높고 해충에 강하다. 인쇄 공업에서 <span class="ul-item">④공판 인쇄는 물과 기름의 반발 원리</span>를 이용하며, <span class="ul-item">⑤오목판 인쇄(그라비어)는 지폐·증권 등 정밀 인쇄</span>에 주로 사용된다.
+    </div>`,
+    opts:["①","②","③","④","⑤"], ans:3,
+    ex:"물과 기름의 반발 원리(오프셋)는 평판 인쇄의 특징입니다. 공판 인쇄는 구멍을 통해 잉크를 통과시키는 방식(스크린 인쇄)입니다."
+  },
+  {
+    fmt:"표 빈칸형", diff:4,
+    q:"다음 인쇄 방식 표의 ㉠~㉣에 들어갈 내용으로 옳지 않은 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>방식</th><th>핵심 원리</th><th>주요 용도</th></tr></thead>
+<tbody>
+<tr><td>볼록판</td><td>판의 ( ㉠ ) 부분에 잉크</td><td>도장, 활판</td></tr>
+<tr><td>오목판</td><td>( ㉡ )에 잉크 채움</td><td>지폐, 증권</td></tr>
+<tr><td>평판</td><td>물과 기름의 반발</td><td>( ㉢ )</td></tr>
+<tr><td>공판</td><td>구멍 통과 방식</td><td>( ㉣ )</td></tr>
+</tbody></table></div>`,
+    opts:[
+      "㉠ — 높은",
+      "㉡ — 판의 낮은 홈",
+      "㉢ — 신문, 잡지, 교과서",
+      "㉣ — 지폐, 증권 정밀 인쇄",
+      "㉠~㉣ 중 틀린 것은 ㉣이다"
+    ], ans:3,
+    ex:"공판(스크린 인쇄)의 용도는 티셔츠 프린팅·스크린 인쇄 등입니다. 지폐·증권 정밀 인쇄는 오목판(그라비어)의 용도입니다."
+  },
+  {
+    fmt:"분류 판단형", diff:4,
+    q:"다음 A~E를 경공업과 중화학 공업으로 분류할 때 옳게 묶인 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>산업</th><th>주요 특징</th></tr></thead>
+<tbody>
+<tr><td>A. 섬유 공업</td><td>노동 집약적, 소비재 생산</td></tr>
+<tr><td>B. 자동차 공업</td><td>2~3만 개 부품 조립, 전후방 연쇄효과 큼</td></tr>
+<tr><td>C. 인쇄 공업</td><td>4대 방식 활용, 출판·포장에 활용</td></tr>
+<tr><td>D. 조선 공업</td><td>주문 생산, 대형 선박 제조</td></tr>
+<tr><td>E. 식품 공업</td><td>농업과 연계, HACCP 적용</td></tr>
+</tbody></table></div>`,
+    opts:[
+      "경공업: A, B, C / 중화학: D, E",
+      "경공업: A, C, E / 중화학: B, D",
+      "경공업: A, B, E / 중화학: C, D",
+      "경공업: C, D / 중화학: A, B, E",
+      "경공업: A, D, E / 중화학: B, C"
+    ], ans:1,
+    ex:"경공업: 섬유(A)·인쇄(C)·식품(E) — 부피 작고 소비재 중심. 중화학: 자동차(B)·조선(D) — 무겁고 대규모 자본 필요."
+  },
+
+  /* ─── Section 3: 중화학 공업 (Q11~17) ─── */
+  {
+    fmt:"흐름도 완성형", diff:3,
+    q:"철강 공업의 생산 공정 흐름도에서 ㉠, ㉡에 들어갈 내용이 바르게 짝지어진 것은?",
+    html:`<div class="flow">
+<div class="flow-blank">( ㉠ )</div><div class="flow-arrow">→</div>
+<div class="flow-node">제강<small>불순물 제거·강철 생산</small></div><div class="flow-arrow">→</div>
+<div class="flow-blank">( ㉡ )</div>
+</div>
+<div class="info-box">
+• ㉠의 결과물: 쇳물(선철)<br>
+• ㉡의 결과물: 강판(슬래브), 봉강 등 형태 제품
+</div>`,
+    opts:[
+      "㉠ 압연 — ㉡ 제선",
+      "㉠ 제선 — ㉡ 압연",
+      "㉠ 제강 — ㉡ 제선",
+      "㉠ 압연 — ㉡ 제강",
+      "㉠ 제선 — ㉡ 제강"
+    ], ans:1,
+    ex:"제선(용광로→쇳물) → 제강(불순물 제거) → 압연(롤러 성형→강판·봉강). ㉠=제선, ㉡=압연."
+  },
+  {
+    fmt:"대화 오류 찾기", diff:4,
+    q:"다음 대화에서 틀린 내용을 말한 학생은?",
+    html:`<div class="info-box">
+<b>주제: 자동차·조선 공업 비교</b><br><br>
+<b>민준:</b> "자동차 공업은 약 2~3만 개 부품이 결합되는 종합 조립 산업이야."<br>
+<b>서연:</b> "조선 공업은 표준화된 대량 생산 방식이 중심이고 노동 집약적이야."<br>
+<b>지호:</b> "자동차 공업의 미래 키워드는 전기차, 자율주행, 수소차야."<br>
+<b>하은:</b> "기계 공업은 자동차 등 다른 산업에 생산 설비를 공급하는 기초 산업이야."<br>
+<b>태양:</b> "두 산업 모두 중화학 공업에 해당해."
+    </div>`,
+    opts:["민준","서연","지호","하은","태양"], ans:1,
+    ex:"서연이 틀렸습니다. 조선 공업은 표준화 대량 생산이 아닌 고객 맞춤 주문 생산 방식이 주를 이루며, 노동 집약적 성격이 강합니다."
+  },
+  {
+    fmt:"보기 분석형", diff:5,
+    q:"중화학 공업에 관한 보기 중 옳은 것만 고른 것은?",
+    html:`<div class="info-box">
+㉠ 철강 공업은 기초 공업이자 중화학 공업에 동시에 해당한다.<br>
+㉡ 자동차 공업과 조선 공업은 모두 주문 생산 방식이 주를 이룬다.<br>
+㉢ 석유 화학 공업은 장치 공업이자 중화학 공업에 해당한다.<br>
+㉣ 조선 공업은 중화학 공업이지만 노동 집약적 성격도 함께 갖는다.<br>
+㉤ 중화학 공업은 대규모 자본이 필요하므로 모두 공영 공업으로 분류된다.
+    </div>`,
+    opts:["㉠, ㉡, ㉢","㉡, ㉣, ㉤","㉠, ㉢, ㉣","㉢, ㉣, ㉤","㉠, ㉡, ㉤"], ans:2,
+    ex:"㉡ 틀림(자동차는 대량 생산, 주문 생산은 조선), ㉤ 틀림(중화학 공업이라고 모두 공영 공업이 아님). ㉠㉢㉣은 모두 옳습니다."
+  },
+  {
+    fmt:"사례 추론형", diff:4,
+    q:"다음 A, B 공업의 분석으로 옳은 것은?",
+    html:`<div class="two-col">
+<div class="col-box"><div class="col-label">A 공업</div>나프타를 원료로 대규모 설비에서 에틸렌·프로필렌 등을 생산. 초기 투자 막대, 자동화율 매우 높음.</div>
+<div class="col-box"><div class="col-label">B 공업</div>A에서 나온 기초 원료에 고도 기술을 더해 의약품·화장품·염료 등을 생산.</div>
+</div>`,
+    opts:[
+      "A는 정밀 화학 공업, B는 석유 화학 공업이다",
+      "A는 노동 집약적, B는 자본 집약적이다",
+      "A는 석유 화학 공업(장치 공업), B는 정밀 화학 공업이다",
+      "A와 B 모두 경공업에 해당한다",
+      "B는 나프타를 직접 원료로 사용한다"
+    ], ans:2,
+    ex:"A=석유 화학 공업(나프타→에틸렌·프로필렌, 장치 공업·자본 집약), B=정밀 화학 공업(기초 원료+고도 기술→의약품·화장품·염료)."
+  },
+  {
+    fmt:"표 빈칸형", diff:4,
+    q:"다음 화학 공업 비교 표에서 ㉠~㉣에 들어갈 내용으로 옳지 않은 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>원료</th><th>주요 생산물</th><th>특징</th></tr></thead>
+<tbody>
+<tr><td>석유 화학</td><td>( ㉠ )</td><td>에틸렌, 프로필렌</td><td>장치 공업, 자본 집약</td></tr>
+<tr><td>정밀 화학</td><td>석유 화학 기초 원료</td><td>( ㉡ )</td><td>( ㉢ )</td></tr>
+<tr><td>철강 공업</td><td>철광석, 석탄</td><td>강판, 봉강</td><td>( ㉣ ), 임해 입지</td></tr>
+</tbody></table></div>`,
+    opts:[
+      "㉠ — 나프타",
+      "㉡ — 의약품, 화장품, 염료",
+      "㉢ — 고도 기술·고부가가치",
+      "㉣ — 경공업·노동 집약적",
+      "㉠~㉣ 중 틀린 것은 ㉣이다"
+    ], ans:3,
+    ex:"철강 공업은 중화학 공업이자 기초 공업에 해당합니다. 경공업·노동 집약적은 틀린 설명입니다."
+  },
+  {
+    fmt:"공통 개념 찾기", diff:3,
+    q:"다음 사례들의 공통 특징으로 가장 적절한 것은?",
+    html:`<div class="info-box">
+• 석유 화학 공업 — 거대 파이프·반응로 설비 필수<br>
+• 제철 공업 — 용광로·전기로 등 대형 설비 운영<br>
+• 두 산업 모두 초기 투자 비용이 수조 원대<br>
+• 사람의 조작보다 자동화 시스템이 생산 주도
+    </div>`,
+    opts:[
+      "모두 노동 집약적 경공업이다",
+      "모두 장치 공업의 특징을 공유한다",
+      "모두 소비재 생산에 특화된 산업이다",
+      "모두 시장 지향형 입지가 유리하다",
+      "모두 공영 공업으로만 운영된다"
+    ], ans:1,
+    ex:"거대 설비·고도 자동화·대규모 자본 투자는 장치 공업의 핵심 특징입니다. 석유 화학과 제철이 대표 사례입니다."
+  },
+  {
+    fmt:"빠진 연결고리형", diff:5,
+    q:"다음 조립 산업 비교표에서 ㉠에 들어갈 내용으로 가장 적절한 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>구분</th><th>자동차 공업</th><th>조선 공업</th></tr></thead>
+<tbody>
+<tr><td>생산 방식</td><td>표준화된 대량 생산</td><td>( ㉠ )</td></tr>
+<tr><td>부품 수</td><td>약 2~3만 개</td><td>수십만 개 이상</td></tr>
+<tr><td>노동 특성</td><td>자동화 비중 높음</td><td>노동 집약적 성격 강함</td></tr>
+<tr><td>공통점</td><td colspan="2">중화학 공업 / 종합 조립 산업</td></tr>
+</tbody></table></div>`,
+    opts:[
+      "표준화·자동화 중심의 대량 생산",
+      "고객 맞춤형 주문 생산 방식",
+      "소비재 중심의 경공업 방식",
+      "나프타를 원료로 한 화학 공정",
+      "공영 기관 주도의 계획 생산"
+    ], ans:1,
+    ex:"조선 공업은 선박 하나하나를 고객 요구에 맞춰 제작하는 주문 생산 방식이 주를 이룹니다."
+  },
+
+  /* ─── Section 4: 첨단 공업 & 신소재 (Q18~22) ─── */
+  {
+    fmt:"보기 분석형", diff:4,
+    q:"6T 기술에 관한 보기 중 옳은 것만 고른 것은?",
+    html:`<div class="info-box">
+㉠ IT는 정보의 생성·가공·전달을 다루며 하드웨어·소프트웨어·네트워크를 포함한다.<br>
+㉡ BT(생명공학)는 복제 관련 윤리적 문제가 없어 완전히 자유롭게 연구된다.<br>
+㉢ NT(나노기술)는 10억 분의 1 단위의 초미세 기술로 나노 소자·초경량 소재에 활용된다.<br>
+㉣ CT는 게임·애니메이션·디지털 영상 처리 등 공학과 인문·예술의 융합 기술이다.<br>
+㉤ ET는 오염 방지·재생 에너지·폐기물 재활용 등 환경 친화적 기술이다.
+    </div>`,
+    opts:["㉠, ㉡, ㉢","㉡, ㉣, ㉤","㉠, ㉢, ㉣, ㉤","㉠, ㉡, ㉤","㉢, ㉣, ㉤"], ans:2,
+    ex:"㉡ 틀림(BT는 복제 등 윤리적 문제 존재). 나머지 ㉠㉢㉣㉤은 모두 옳습니다."
+  },
+  {
+    fmt:"대화 오류 찾기", diff:4,
+    q:"다음 대화에서 틀린 내용을 말한 학생은?",
+    html:`<div class="info-box">
+<b>주제: 신소재 & 첨단 공업</b><br><br>
+<b>A:</b> "초전도 재료는 특정 온도 이하의 저온에서 전기 저항이 0이 돼."<br>
+<b>B:</b> "형상 기억 합금은 변형 후 원래 모양으로 돌아오는 특성을 가져."<br>
+<b>C:</b> "파인 세라믹스는 고온과 부식에 강한 신소재야."<br>
+<b>D:</b> "첨단 공업은 환경 오염을 극대화하는 방향으로 발전하고 있어."<br>
+<b>E:</b> "ST(우주항공기술)는 인공위성·MRI·재해 예측 등에 활용돼."
+    </div>`,
+    opts:["A","B","C","D","E"], ans:3,
+    ex:"D가 틀렸습니다. 첨단 공업은 환경 오염을 극대화하는 것이 아니라 오히려 ET(환경 친화적) 방향을 추구합니다."
+  },
+  {
+    fmt:"자료 해석형", diff:5,
+    q:"다음 표에서 설명이 옳은 항목만 고른 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>번호</th><th>개념</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>㉠</td><td>전자 공업</td><td>반도체를 포함하는 지식 집약적·고부가가치·저에너지 소비형 산업</td></tr>
+<tr><td>㉡</td><td>NT(나노기술)</td><td>100만 분의 1 단위의 극미세 기술</td></tr>
+<tr><td>㉢</td><td>BT(생명공학)</td><td>유전자 치료·신약 개발 등에 활용, 복제 관련 윤리 문제 존재</td></tr>
+<tr><td>㉣</td><td>초전도 재료</td><td>특정 고온에서 전기 저항이 0이 되는 특성</td></tr>
+<tr><td>㉤</td><td>CT(문화콘텐츠)</td><td>공학·인문학·예술·디자인의 융합 기술</td></tr>
+</tbody></table></div>`,
+    opts:["㉠, ㉡, ㉢","㉡, ㉣, ㉤","㉠, ㉢, ㉤","㉠, ㉡, ㉤","㉢, ㉣, ㉤"], ans:2,
+    ex:"㉡ 틀림(나노기술은 10억 분의 1 단위), ㉣ 틀림(초전도는 특정 저온에서 저항=0). 옳은 것: ㉠(전자공업) ✓, ㉢(BT) ✓, ㉤(CT) ✓"
+  },
+  {
+    fmt:"흐름도 완성형", diff:4,
+    q:"다음 첨단 공업 특징 흐름에서 ㉠, ㉡에 알맞은 내용은?",
+    html:`<div class="flow">
+<div class="flow-node">지식·기술<br>집약적</div><div class="flow-arrow">+</div>
+<div class="flow-blank">( ㉠ )</div><div class="flow-arrow">+</div>
+<div class="flow-node">고도 전문<br>인력 필요</div><div class="flow-arrow">→</div>
+<div class="flow-blank">( ㉡ )</div>
+</div>
+<div class="info-box">※ ㉡은 첨단 공업이 추구하는 방향성</div>`,
+    opts:[
+      "㉠ 높은 R&D 비용 ㉡ 환경 오염 극대화",
+      "㉠ 높은 R&D 비용 ㉡ 인간 중심의 지속 가능한 발전",
+      "㉠ 낮은 자본 비용 ㉡ 대량 생산 체제 구축",
+      "㉠ 노동 집약적 생산 ㉡ 중화학 공업 대체",
+      "㉠ 높은 R&D 비용 ㉡ 장치 공업화"
+    ], ans:1,
+    ex:"첨단 공업: 지식·기술 집약 + 높은 R&D 비용 + 고도 전문 인력 → 인간 중심의 지속 가능한 발전 지향 (환경 친화적 ET 방향)."
+  },
+  {
+    fmt:"적용·반박형", diff:5,
+    q:"다음 주장에 대한 반박으로 가장 적절한 것은?",
+    html:`<div class="info-box">
+<b>주장:</b> "전자 공업은 제품 생산을 위해 막대한 원료와 에너지를 소비하므로 중화학 공업보다 환경에 더 해롭다."
+    </div>`,
+    opts:[
+      "전자 공업은 중화학 공업보다 항상 더 많은 에너지를 쓴다",
+      "전자 공업은 저자원·저에너지 소비형 산업으로, 지식과 기술이 핵심 생산 요소이다",
+      "전자 공업은 경공업에 해당하므로 환경 영향이 없다",
+      "전자 공업은 중화학 공업과 동일한 수준의 자원을 소비한다",
+      "전자 공업은 BT 기술에 의존하므로 별도로 평가해야 한다"
+    ], ans:1,
+    ex:"전자 공업의 3대 특성은 지식 집약적·고부가가치·저자원·저에너지 소비형입니다. 물질 원료보다 지식과 기술이 핵심 생산 요소입니다."
+  },
+
+  /* ─── Section 5: 산업 발전사 & 종합 (Q23~25) ─── */
+  {
+    fmt:"순서 배열형", diff:4,
+    q:"다음을 시대·발전 순서에 맞게 나열한 것은?",
+    html:`<div class="info-box">
+㉠ 지식·정보 중심의 현대 사회, 산업 소프트화 현상<br>
+㉡ 길드 제도, 장인이 직인·도제를 두고 생산 주도<br>
+㉢ 가내 수공업, 자급자족 중심의 소규모 생산<br>
+㉣ 공장 제도 확립, 대량 생산, 2차 산업 비중 급성장<br>
+㉤ 경공업(섬유·신발) 중심 수출 주도형 성장 (우리나라 1960년대)
+    </div>`,
+    opts:[
+      "㉢ → ㉡ → ㉣ → ㉤ → ㉠",
+      "㉡ → ㉢ → ㉣ → ㉤ → ㉠",
+      "㉢ → ㉡ → ㉤ → ㉣ → ㉠",
+      "㉣ → ㉢ → ㉡ → ㉤ → ㉠",
+      "㉢ → ㉣ → ㉡ → ㉤ → ㉠"
+    ], ans:0,
+    ex:"고대 가내수공업(㉢) → 중세 길드(㉡) → 산업혁명 근대(㉣) → 1960년대 경공업(㉤) → 현대 지식정보(㉠)"
+  },
+  {
+    fmt:"공통 개념 찾기", diff:4,
+    q:"다음 (가)~(다)의 공통점을 가장 잘 설명한 것은?",
+    html:`<div class="two-col">
+<div class="col-box"><div class="col-label">(가)</div>하드웨어보다 서비스·정보·지식의 가치 비중이 높아짐</div>
+<div class="col-box"><div class="col-label">(나)</div>무형의 가치, 지식 집약적·창의적 산업 성장</div>
+</div>
+<div class="col-box" style="margin-top:8px;"><div class="col-label">(다)</div>현대 사회의 핵심 특징 — 2차 산업보다 3차 산업 비중 확대</div>`,
+    opts:[
+      "장치 공업의 발달 과정을 설명한다",
+      "산업의 소프트화 현상을 설명한다",
+      "중화학 공업으로의 고도화를 설명한다",
+      "기초 공업의 역할 확대를 설명한다",
+      "공영 공업의 민영화 과정을 설명한다"
+    ], ans:1,
+    ex:"(가)~(다) 모두 물질(하드웨어)보다 서비스·정보·지식 가치가 높아지는 '산업의 소프트화' 현상을 설명합니다."
+  },
+  {
+    fmt:"최종 종합형", diff:5,
+    q:"다음 표에서 설명이 옳은 항목만 모두 고른 것은?",
+    html:`<div class="table-wrap"><table>
+<thead><tr><th>번호</th><th>개념</th><th>설명</th></tr></thead>
+<tbody>
+<tr><td>㉠</td><td>기초 공업</td><td>다른 공업의 바탕이 되는 원료·자재 생산, 철강 공업이 대표</td></tr>
+<tr><td>㉡</td><td>HACCP</td><td>식품 원재료~최종 소비까지 위해요소를 차단하는 위해도 중점관리기준</td></tr>
+<tr><td>㉢</td><td>적환지</td><td>운송 수단이 바뀌는 지점으로, 원료 수입·제품 수출 비중 큰 공업에 유리</td></tr>
+<tr><td>㉣</td><td>산업 소프트화</td><td>하드웨어 생산 비중이 점차 커지는 현상</td></tr>
+<tr><td>㉤</td><td>정밀 화학</td><td>나프타를 직접 원료로 에틸렌·프로필렌 등 기초 원료를 생산</td></tr>
+</tbody></table></div>`,
+    opts:["㉠, ㉡, ㉢","㉡, ㉣, ㉤","㉠, ㉢, ㉤","㉠, ㉡, ㉤","㉢, ㉣, ㉤"], ans:0,
+    ex:"㉣ 틀림(소프트화는 하드웨어보다 서비스·지식 비중이 커지는 것), ㉤ 틀림(나프타→에틸렌·프로필렌은 석유 화학 공업). 옳은 것: ㉠㉡㉢"
+  }
+];
+
+let results = new Array(QS.length).fill(null);
+let answered = new Array(QS.length).fill(false);
+let totalScore = 0;
+
+function diffLabel(d) {
+  if (d===3) return {cls:'diff-3', text:'★★★'};
+  if (d===4) return {cls:'diff-4', text:'★★★★'};
+  return {cls:'diff-5', text:'★★★★★'};
+}
+
+function sectionOf(i) {
+  return SECTIONS.findIndex(s => i >= s.range[0] && i < s.range[1]);
+}
+
+function updateProgress() {
+  const done = answered.filter(Boolean).length;
+  const pct = Math.round(done / QS.length * 100);
+  document.getElementById('prog-fill').style.width = pct + '%';
+  document.getElementById('prog-label').textContent = done + ' / ' + QS.length;
+  document.getElementById('prog-score').textContent = totalScore + '점';
+  document.getElementById('hdr-score').textContent = totalScore;
+}
+
+function buildHTML() {
+  const body = document.getElementById('quiz-body');
+  let html = '';
+  let lastSec = -1;
+
+  QS.forEach((q, i) => {
+    const sec = sectionOf(i);
+    if (sec !== lastSec) {
+      const s = SECTIONS[sec];
+      const cnt = s.range[1] - s.range[0];
+      html += `<div class="section-header">
+        <div class="section-num" style="background:${s.color};">${sec+1}</div>
+        <div class="section-title">${s.title}</div>
+        <div class="section-sub">${cnt}문제</div>
+      </div>`;
+      lastSec = sec;
+    }
+
+    const dl = diffLabel(q.diff);
+    const nums = ['①','②','③','④','⑤'];
+    const optsHTML = q.opts.map((o,j) =>
+      `<button class="opt" id="opt-${i}-${j}" onclick="choose(${i},${j})">
+        <span class="opt-num">${nums[j]}</span>${o}
+      </button>`
+    ).join('');
+
+    html += `<div class="q-card" id="qcard-${i}">
+      <div class="q-header">
+        <span class="q-num-badge">Q${i+1}</span>
+        <span class="fmt-badge">${q.fmt}</span>
+        <span class="diff-badge ${dl.cls}">${dl.text}</span>
+      </div>
+      <div class="q-text">${q.q}</div>
+      ${q.html || ''}
+      <div class="options">${optsHTML}</div>
+      <div class="feedback" id="fb-${i}"></div>
+    </div>`;
+  });
+
+  body.innerHTML = html;
+}
+
+function choose(qi, oi) {
+  if (answered[qi]) return;
+  answered[qi] = true;
+  const q = QS[qi];
+  const ok = oi === q.ans;
+  if (ok) totalScore++;
+  results[qi] = ok;
+
+  for (let j=0; j<q.opts.length; j++) {
+    const btn = document.getElementById(`opt-${qi}-${j}`);
+    btn.disabled = true;
+    if (j === q.ans) btn.classList.add('correct');
+    else if (j === oi && !ok) btn.classList.add('wrong');
+  }
+  const fb = document.getElementById(`fb-${qi}`);
+  fb.className = 'feedback show ' + (ok ? 'ok' : 'fail');
+  fb.innerHTML = `<span class="feedback-icon">${ok ? '✓ 정답!' : '✗ 오답!'}</span> ${q.ex}`;
+  document.getElementById(`qcard-${qi}`).classList.add('answered');
+
+  updateProgress();
+
+  if (answered.every(Boolean)) {
+    setTimeout(showResult, 600);
+  }
+}
+
+function showResult() {
+  const card = document.getElementById('result-card');
+  card.classList.add('show');
+  card.scrollIntoView({behavior:'smooth', block:'start'});
+
+  const pct = Math.round(totalScore / QS.length * 100);
+  document.getElementById('r-score').textContent = totalScore;
+
+  const gradeEl = document.getElementById('r-grade');
+  if (pct >= 92) { gradeEl.textContent='1등급 수준 🏆'; gradeEl.style.cssText='background:#dcfce7;color:#166534;'; }
+  else if (pct >= 80) { gradeEl.textContent='2등급 수준'; gradeEl.style.cssText='background:#dbeafe;color:#1e40af;'; }
+  else if (pct >= 68) { gradeEl.textContent='3등급 수준'; gradeEl.style.cssText='background:#fef3c7;color:#92400e;'; }
+  else if (pct >= 56) { gradeEl.textContent='4등급 수준'; gradeEl.style.cssText='background:#fde8d8;color:#9a3412;'; }
+  else { gradeEl.textContent='재도전!'; gradeEl.style.cssText='background:#fee2e2;color:#991b1b;'; }
+
+  const msgs = [[92,'고난도 전 유형 완벽! 시험장 가도 되겠어요 🎉'],
+    [80,'잘 했어요! 틀린 문제 해설 꼼꼼히 확인해봐요.'],
+    [60,'절반 이상! 취약 파트 한 번 더 복습해요.'],
+    [0,'새 유형이 까다로웠죠? 해설 읽고 다시 도전!']];
+  document.getElementById('r-msg').textContent = msgs.find(([t]) => pct>=t)[1];
+
+  const dots = document.getElementById('r-dots');
+  dots.innerHTML = results.map((r,i) =>
+    `<div class="rdot ${r?'rdot-ok':'rdot-fail'}">${i+1}</div>`
+  ).join('');
+
+  const secHTML = SECTIONS.map(s => {
+    const idxs = Array.from({length: s.range[1]-s.range[0]}, (_,i) => s.range[0]+i);
+    const correct = idxs.filter(i => results[i]).length;
+    const total = idxs.length;
+    const ok = correct === total;
+    return `<div class="sec-row">
+      <span class="sec-row-label">${s.title}</span>
+      <span class="sec-row-score" style="color:${ok?'#166534':'#1d4ed8'}">${correct}/${total} ${ok?'✓':''}</span>
+    </div>`;
+  }).join('');
+  document.getElementById('r-sections').innerHTML = secHTML;
+}
+
+function restart() {
+  results = new Array(QS.length).fill(null);
+  answered = new Array(QS.length).fill(false);
+  totalScore = 0;
+  document.getElementById('result-card').classList.remove('show');
+  updateProgress();
+  buildHTML();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+buildHTML();
+updateProgress();
+</script>
+
+
+</body></html>
